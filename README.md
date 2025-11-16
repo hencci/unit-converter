@@ -1,16 +1,138 @@
-# React + Vite
+# 🧮 React + Vite Unit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple, clean, and modular unit converter built with React + Vite, styled using Tailwind CSS. Users can convert values between meters (m), kilometers (km), and miles (mi) with a modern UI and reusable components.
+This project is intentionally minimal, scalable, and easy to extend.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+- Convert between meters, kilometers, and miles
+- Clean, modern UI with white background and light‑blue accents
+- Fully modular structure with reusable components
+- Responsive layout with Tailwind
+- Clear and well‑commented code
+- Includes utility conversion functions for clean separation of logic
+- Helpful UI actions like swap units and reset
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📁 Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```css
+src/
+├─ components/
+│ ├─ Converter.jsx
+│ ├─ UnitSelect.jsx
+│ └─ NumericInput.jsx
+├─ utils/
+│ └─ conversions.js
+├─ App.jsx
+├─ main.jsx
+└─ index.css
+```
+
+---
+
+## 🛠️ Technologies Used
+
+- React (Vite template)
+- Tailwind CSS for styling
+- JavaScript (ES Modules)
+
+---
+
+## 📦 Installation & Setup
+
+1. Clone project
+   ```bash
+   git clone https://github.com/hencci/unit-converter.git
+   cd unit-converter
+   ```
+2. Install dependencies
+   ```bash
+   npm install
+   ```
+3. Install TailwindCSS
+   ```bash
+   npm install -D tailwindcss postcss autoprefixer
+   npx tailwindcss init -p
+   ```
+4. Start development server
+   ```bash
+   npm run dev
+   ```
+5. Visit local host
+
+---
+
+## 🎨 Tailwind Setup
+
+Add the following to tailwind.config.js
+
+```js
+module.exports = {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        "accent-blue": "#e6f6ff",
+        "brand-blue": "#3b82f6",
+      },
+    },
+  },
+  plugins: [],
+};
+```
+
+Then place this at the top of src/index.css:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+---
+
+## 🔧 How It Works
+
+<b>Conversion Logic</b>
+
+All conversion logic lives inside src/utils/conversions.js:
+
+- Meters (m) are used as the base unit
+- Converts between m ↔ km ↔ mi using a clean reusable function
+
+<b>Reusable Components</b>
+
+- NumericInput → Handles numeric input safely
+- UnitSelect → Dropdown reused for selecting from/to units
+- Converter → Main conversion card UI
+
+---
+
+## 🧾 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## Screenshot
+
+![Screenshot](/src/images/Converter%20screenshot.PNG)
+
+---
+
+## Live preview
+
+https://hencci-unit-converter.netlify.app
+
+---
+
+## 👨‍💻 Author
+
+Henry Moses
+
+- [GitHub](https://github.com/hencci)
+- [LinkedIn](https://linkedin.com/in/henry-orlu-moses-78bb74286)
